@@ -1,0 +1,958 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="title" content="Eike Eike Chit Po - Software Developer">
+    <meta name="description" content="Discover Eike Eike Chit Po's professional portfolio showcasing expertise in full-stack development, web applications, and innovative solutions. Explore skills and achievements.">
+    <meta name="keywords" content="Eike Eike Chit Po, Software Developer, Portfolio, Web Development, React.js, Frontend, Backend, Software Engineer">
+    <meta name="author" content="Eike Eike Chit Po">
+    <meta name="robots" content="index, follow">
+    <meta name="language" content="English">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="icon" type="image/png" href="photo_2026-11-07_18-52-28.jpg">
+    <title>Eike Eike Chit Po Portfolio</title>
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="main.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Remixicons -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css" rel="stylesheet">
+
+    <!-- SwiperJS CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+
+    <!-- Green and Cream Theme -->
+    <style>
+        :root {
+            --cream: #F5F5DC;
+            --sage: #E8F0E8;
+            --dark-green: #006400;
+            --deep-green: #26352B;
+            --muted-green: #52645A;
+            --gold: #C6A15B;
+            --white: #FFFFFF;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--cream) !important;
+            color: var(--deep-green) !important;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        /* Navigation */
+        .header {
+            background-color: var(--sage) !important;
+            box-shadow: 0 2px 12px rgba(38, 53, 43, 0.08);
+        }
+
+        .nav__brand,
+        .nav__link,
+        .nav__toggle {
+            color: var(--deep-green) !important;
+        }
+
+        .nav__brand i,
+        .nav__brand span,
+        .nav__link:hover {
+            color: var(--dark-green) !important;
+        }
+
+        /* Main sections */
+        .hero,
+        .about,
+        .qualification,
+        .services,
+        .contact {
+            background-color: transparent !important;
+        }
+
+        .section__title,
+        .section__subtitle,
+        .hero__title,
+        .hero__description,
+        .about__title,
+        .about__description,
+        .skills__title,
+        .skills__subtitle,
+        .skills__item,
+        .qualification__name,
+        .qualification__title,
+        .qualification__description,
+        .qualification__date,
+        .qualification__footer-text,
+        .contact__title,
+        .contact__description {
+            color: var(--deep-green) !important;
+        }
+
+        /* Hero section */
+        .hero__info-number,
+        .hero__info-title {
+            color: var(--dark-green) !important;
+        }
+
+        #typewriter {
+            color: var(--dark-green) !important;
+            border-right: 2px solid var(--dark-green) !important;
+        }
+
+        /* Profile photo */
+        .profile-photo {
+            width: 300px !important;
+            height: 300px !important;
+            object-fit: cover !important;
+            object-position: center !important;
+            border: 5px solid var(--dark-green) !important;
+            border-radius: 50% !important;
+            display: block;
+            margin: 0 auto;
+        }
+
+        /* Buttons */
+        .btn--primary,
+        .btn.btn--primary,
+        .btn--secondary,
+        .btn.btn--secondary {
+            background-color: var(--dark-green) !important;
+            color: var(--white) !important;
+            border: 1px solid var(--dark-green) !important;
+            border-radius: 8px;
+        }
+
+        .btn--primary:hover,
+        .btn.btn--primary:hover,
+        .btn--secondary:hover,
+        .btn.btn--secondary:hover {
+            background-color: #004B00 !important;
+        }
+
+        /* About and skills */
+        .skills__content {
+            background-color: var(--white) !important;
+            color: var(--deep-green) !important;
+            border: 1px solid #D4E1D4;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(38, 53, 43, 0.06);
+        }
+
+        .skills__item i,
+        .qualification__name i {
+            color: var(--dark-green) !important;
+        }
+
+        /* Qualification cards */
+        .qualification__item {
+            background-color: var(--white) !important;
+            color: var(--deep-green) !important;
+            border: 1px solid #D4E1D4;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(38, 53, 43, 0.06);
+        }
+
+        /* Services */
+        .services {
+            padding: 80px 0 !important;
+        }
+
+        .services h2 {
+            color: var(--dark-green) !important;
+        }
+
+        .services .service-card {
+            background-color: var(--white) !important;
+            color: var(--deep-green) !important;
+            padding: 24px;
+            border: 1px solid #D4E1D4;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(38, 53, 43, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .services .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(38, 53, 43, 0.12);
+        }
+
+        .services .service-card h3 {
+            color: var(--dark-green) !important;
+        }
+
+        .services .service-card p {
+            color: var(--muted-green) !important;
+        }
+
+        /* Contact form */
+        .contact-form-box {
+            background-color: var(--white) !important;
+            border: 1px solid #D4E1D4;
+            border-radius: 15px;
+            box-shadow: 0 12px 30px rgba(38, 53, 43, 0.10);
+            overflow: hidden;
+        }
+
+        .contact-form-top {
+            background-color: var(--sage) !important;
+        }
+
+        .contact-form-title {
+            color: var(--dark-green) !important;
+        }
+
+        .contact-form-box input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #A8B8A8;
+            border-radius: 6px;
+            background-color: var(--white) !important;
+            color: var(--deep-green) !important;
+            font: inherit;
+            letter-spacing: normal;
+            box-sizing: border-box;
+        }
+
+        .contact-form-box input::placeholder {
+            color: #718076;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--sage) !important;
+        }
+
+        .footer__title,
+        .footer__copyright {
+            color: var(--deep-green) !important;
+        }
+
+        .footer__social-link {
+            color: var(--dark-green) !important;
+        }
+
+        /* Compact Contact Section for a clean screenshot */
+        #contact {
+            width: 100%;
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 45px 20px !important;
+            box-sizing: border-box;
+        }
+
+        #contact .contact__wrapper {
+            display: block;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        #contact .contact__description {
+            max-width: 650px;
+            margin: 0 auto 20px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        #contact .contact__btn {
+            text-align: center;
+        }
+
+        #contact .contact-form-box {
+            width: 100%;
+            max-width: 480px;
+            margin: 0 auto;
+        }
+
+        #contact .contact-form-box input {
+            padding: 10px;
+        }
+
+        #contact .contact-form-box form {
+            gap: 10px !important;
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .profile-photo {
+                width: 240px !important;
+                height: 240px !important;
+                margin: 25px auto;
+            }
+
+            .services .service-card {
+                margin-bottom: 10px;
+            }
+        }
+
+        /* Scroll-triggered motion */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(38px);
+            transition: opacity 0.8s ease, transform 0.8s cubic-bezier(.2,.7,.2,1);
+            will-change: opacity, transform;
+        }
+        .scroll-reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .scroll-reveal.from-left { transform: translateX(-42px); }
+        .scroll-reveal.from-right { transform: translateX(42px); }
+        .scroll-reveal.from-left.is-visible,
+        .scroll-reveal.from-right.is-visible { transform: translateX(0); }
+
+        .scroll-reveal.scale-in { transform: translateY(24px) scale(.96); }
+        .scroll-reveal.scale-in.is-visible { transform: translateY(0) scale(1); }
+
+        /* Subtle scroll progress indicator */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--dark-green), var(--gold));
+            z-index: 9999;
+            transition: width .08s linear;
+        }
+
+        /* Respect visitors who prefer reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            .scroll-reveal,
+            .scroll-reveal.is-visible,
+            .scroll-reveal.from-left,
+            .scroll-reveal.from-right,
+            .scroll-reveal.scale-in {
+                opacity: 1 !important;
+                transform: none !important;
+                transition: none !important;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+    <!-- Header -->
+    <header id="header" class="header">
+        <div class="container">
+            <nav class="nav">
+                <a href="/" class="nav__brand">
+                    <i class="ri-code-s-slash-line"></i>Eike Eike <span>Chit Po</span>
+                </a>
+
+                <div class="nav__menu" id="nav-menu">
+                    <ul class="nav__list">
+                        <li class="nav__item">
+                            <a href="#hero" class="nav__link">Home</a>
+                        </li>
+                        <li class="nav__item">
+                            <a href="#about" class="nav__link">About me</a>
+                        </li>
+                        <li class="nav__item">
+                            <a href="#qualification" class="nav__link">Qualification</a>
+                        </li>
+                        <li class="nav__item">
+                            <a href="#services" class="nav__link">Services</a>
+                        </li>
+                        <li class="nav__item">
+                            <a href="#contact" class="nav__link">Contact</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="nav__toggle">
+                    <i id="nav-toggle" class="ri-menu-3-line"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main -->
+    <main class="main">
+
+        <!-- Hero -->
+        <section id="hero" class="hero">
+            <div class="container">
+                <div class="d-grid hero__wrapper">
+
+                    <div class="hero__content">
+                        <h1 class="hero__title">Hi, I am Eike Eike Chit Po</h1>
+
+                        <h2 id="typewriter"
+                            style="font-size: 25px; font-weight: bold; color: #006400; border-right: 2px solid #006400; white-space: nowrap; overflow: hidden; display: inline-block;">
+                        </h2>
+
+                        <p style="margin-top:15px;" class="hero__description">
+                            🌟 Passionate Certified Software Developer 🎓,
+                            dedicated to crafting user-centric websites and web apps 💻.
+                            Proficient in many programming languages 👨‍💻, delivering
+                            top-notch, responsive, and visually stunning websites 🌐.
+                            A quick learner and problem-solving enthusiast 🤔, driven by
+                            creativity and strategic thinking 💡. Currently exploring
+                            opportunities to contribute skills and collaborate on dynamic projects 🤝.
+                        </p>
+
+                        <span class="btn--primary"
+                            style="padding:1.5rem 4rem;margin-bottom:10px;display:inline-block;cursor:default;">
+                            Hire Me!
+                        </span>
+
+                        <div class="hero__info">
+                            <div class="hero__info-wrapper">
+                                <p class="hero__info-number">50+</p>
+                                <h2 class="hero__info-title">Projects<br>Completed</h2>
+                            </div>
+                        </div>
+                    </div>
+
+                    <img src="photo_2026-11-07_18-52-28.jpg"
+                        alt="My Photo"
+                        class="profile-photo">
+                </div>
+            </div>
+        </section>
+
+        <!-- About -->
+        <section id="about" class="section about">
+            <div class="container">
+
+                <div class="section__header">
+                    <h2 class="section__title">About Me</h2>
+                    <span class="section__subtitle">Who am I</span>
+                </div>
+
+                <div class="d-grid about__wrapper">
+
+                    <div class="about__content">
+                        <h3 class="about__title">
+                            I'm a Professional and Experienced Software Developer.
+                        </h3>
+
+                        <p class="about__description">
+                            I am passionate about developing practical, user-friendly
+                            software solutions that solve real-world problems. I continuously
+                            explore new technologies and improve my programming skills to
+                            stay up-to-date with industry trends. I enjoy learning new things,
+                            taking on challenges, and collaborating with others to create
+                            effective and meaningful solutions.
+                        </p>
+
+                        <span class="btn btn--primary" style="display:inline-block;cursor:default;">Know More</span>
+                    </div>
+
+                    <div class="skills">
+                        <h3 class="skills__title">Technologies I've been working with:</h3>
+
+                        <div class="skills__wrapper">
+
+                            <div class="skills__content">
+                                <h4 class="skills__subtitle">Backend</h4>
+                                <ul class="skills__list">
+                                    <li class="skills__item">
+                                        <i class="ri-arrow-right-s-fill"></i> PHP
+                                    </li>
+                                    <li class="skills__item">
+                                        <i class="ri-arrow-right-s-fill"></i> Node.js
+                                    </li>
+                                    <li class="skills__item">
+                                        <i class="ri-arrow-right-s-fill"></i> MongoDB
+                                    </li>
+                                    <li class="skills__item">
+                                        <i class="ri-arrow-right-s-fill"></i> MySQL
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div class="skills__content">
+                                <h4 class="skills__subtitle">Frontend</h4>
+                                <ul class="skills__list">
+                                    <li class="skills__item">
+                                        <i class="ri-arrow-right-s-fill"></i> HTML
+                                    </li>
+                                    <li class="skills__item">
+                                        <i class="ri-arrow-right-s-fill"></i> CSS
+                                    </li>
+                                    <li class="skills__item">
+                                        <i class="ri-arrow-right-s-fill"></i> JavaScript
+                                    </li>
+                                    <li class="skills__item">
+                                        <i class="ri-arrow-right-s-fill"></i> Bootstrap
+                                    </li>
+                                    <li class="skills__item">
+                                        <i class="ri-arrow-right-s-fill"></i> React
+                                    </li>
+                                    <li class="skills__item">
+                                        <i class="ri-arrow-right-s-fill"></i> Next JS
+                                    </li>
+                                </ul>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Qualification -->
+        <section id="qualification" class="section qualification">
+            <div class="container">
+
+                <div class="section__header">
+                    <h2 class="section__title">Qualification</h2>
+                    <span class="section__subtitle">Experience & Education</span>
+                </div>
+
+                <!-- Professional Experience -->
+                <div class="qualification__wrapper">
+                    <h3 class="qualification__name">
+                        <i class="ri-briefcase-fill"></i>
+                        Professional Experience
+                    </h3>
+
+                    <div class="d-grid qualification__content">
+                        <div class="qualification__item">
+                            <h3 class="qualification__title">Junior software Developer</h3>
+                            <p class="qualification__description">
+                                As a Junior Software Developer, I am passionate about
+                                building creative and user-friendly software solutions.
+                                I am continuously developing my programming skills and
+                                exploring new technologies to improve my knowledge.
+                                I enjoy solving problems, learning from experienced
+                                developers, and collaborating with a team to create
+                                effective software applications. I am always eager to
+                                take on new challenges and gain practical experience
+                                through exciting projects.
+                            </p>
+                            <span class="qualification__date">Currently from 2026</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Education -->
+                <div class="qualification__wrapper">
+                    <h3 class="qualification__name">
+                        <i class="ri-booklet-fill"></i>
+                        Education
+                    </h3>
+
+                    <div class="d-grid qualification__content">
+
+                        <div class="qualification__item">
+                            <h3 class="qualification__title">Bachelor's in Science</h3>
+                            <h4 class="qualification__title">Ediburgh Napier University</h4>
+                            <p class="qualification__description">
+                                As an IT student, I have developed a solid foundation in
+                                object-oriented programming, algorithms, data structures,
+                                and software development. Through my coursework and
+                                practical projects, I have gained experience in applying
+                                programming concepts, designing software solutions, and
+                                improving my problem-solving skills. I am eager to expand
+                                my technical knowledge and continue growing as a software developer.
+                            </p>
+                            <span class="qualification__date">Completed in 2030</span>
+                        </div>
+
+                        <div class="qualification__item">
+                            <h3 class="qualification__title">Master of Science</h3>
+                            <h4 class="qualification__title">National University of Singapore</h4>
+                            <span class="qualification__date">Completed in 2032</span>
+                        </div>
+
+                        <div class="qualification__item">
+                            <h3 class="qualification__title">Matriculation</h3>
+                            <h4 class="qualification__title">
+                                No.(1)Basic Education High School, North Okkalapa
+                            </h4>
+                            <p class="qualification__description"></p>
+                            <span class="qualification__date">Completed in 2024</span>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="qualification__footer">
+                    <p class="qualification__footer-text">See my full resume</p>
+                    <span class="btn btn--primary" style="display:inline-block;cursor:default;">
+                        Resume
+                    </span>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Services -->
+        <section id="services" class="section services">
+            <div style="max-width: 1200px; margin: 0 auto; padding: 0 24px;">
+
+                <h2 style="font-size: 32px; font-weight: bold; text-align: center; color: #006400; margin-bottom: 32px;">
+                    Services
+                </h2>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px;">
+
+                    <!-- Front-End Development -->
+                    <div class="service-card">
+                        <div style="display: flex; justify-content: center; margin-bottom: 16px;">
+                            <i class="ri-layout-4-fill" style="font-size: 40px; color: #4299e1;"></i>
+                        </div>
+                        <h3 style="font-size: 20px; font-weight: 600; text-align: center; margin-bottom: 8px;">
+                            Front-End Development
+                        </h3>
+                        <p style="text-align: center;">
+                            Creating responsive and interactive user interfaces using modern web technologies.
+                        </p>
+                    </div>
+
+                    <!-- UI/UX Design -->
+                    <div class="service-card">
+                        <div style="display: flex; justify-content: center; margin-bottom: 16px;">
+                            <i class="ri-pen-nib-fill" style="font-size: 40px; color: #9f7aea;"></i>
+                        </div>
+                        <h3 style="font-size: 20px; font-weight: 600; text-align: center; margin-bottom: 8px;">
+                            UI/UX Design
+                        </h3>
+                        <p style="text-align: center;">
+                            Designing intuitive and visually appealing user experiences for web and mobile applications.
+                        </p>
+                    </div>
+
+                    <!-- Full-Stack Projects -->
+                    <div class="service-card">
+                        <div style="display: flex; justify-content: center; margin-bottom: 16px;">
+                            <i class="ri-code-s-slash-line" style="font-size: 40px; color: #48bb78;"></i>
+                        </div>
+                        <h3 style="font-size: 20px; font-weight: 600; text-align: center; margin-bottom: 8px;">
+                            Full-Stack Projects
+                        </h3>
+                        <p style="text-align: center;">
+                            Developing end-to-end web applications with both front-end and back-end functionalities.
+                        </p>
+                    </div>
+
+                    <!-- Mobile App Development -->
+                    <div class="service-card">
+                        <div style="display: flex; justify-content: center; margin-bottom: 16px;">
+                            <i class="ri-smartphone-line" style="font-size: 40px; color: #319795;"></i>
+                        </div>
+                        <h3 style="font-size: 20px; font-weight: 600; text-align: center; margin-bottom: 8px;">
+                            Mobile App Development
+                        </h3>
+                        <p style="text-align: center;">
+                            Building user-friendly mobile applications for Android platforms using Flutter and React Native.
+                        </p>
+                    </div>
+
+                    <!-- Social Media Marketing -->
+                    <div class="service-card">
+                        <div style="display: flex; justify-content: center; margin-bottom: 16px;">
+                            <i class="ri-share-fill" style="font-size: 40px; color: #ecc94b;"></i>
+                        </div>
+                        <h3 style="font-size: 20px; font-weight: 600; text-align: center; margin-bottom: 8px;">
+                            Social Media Marketing
+                        </h3>
+                        <p style="text-align: center;">
+                            Promoting and managing businesses on platforms like Facebook, Instagram, Twitter, and LinkedIn.
+                        </p>
+                    </div>
+
+                    <!-- MS Office Services -->
+                    <div class="service-card">
+                        <div style="display: flex; justify-content: center; margin-bottom: 16px;">
+                            <i class="ri-file-fill" style="font-size: 40px; color: #5a67d8;"></i>
+                        </div>
+                        <h3 style="font-size: 20px; font-weight: 600; text-align: center; margin-bottom: 8px;">
+                            MS Office Services
+                        </h3>
+                        <p style="text-align: center;">
+                            Expertise in MS Word, Excel, PowerPoint, and Power BI for business productivity solutions.
+                        </p>
+                    </div>
+
+                    <!-- Graphic Designing Services -->
+                    <div class="service-card">
+                        <div style="display: flex; justify-content: center; margin-bottom: 16px;">
+                            <i class="ri-palette-line" style="font-size: 40px; color: #d45757;"></i>
+                        </div>
+                        <h3 style="font-size: 20px; font-weight: 600; text-align: center; margin-bottom: 8px;">
+                            Graphic Designing Services
+                        </h3>
+                        <p style="text-align: center;">
+                            Delivering innovative designs to elevate your brand and captivate your audience using Adobe software, Canva, and AI tools.
+                        </p>
+                    </div>
+
+                    <!-- Other Miscellaneous Services -->
+                    <div class="service-card">
+                        <div style="display: flex; justify-content: center; margin-bottom: 16px;">
+                            <i class="ri-lightbulb-flash-fill" style="font-size: 40px; color: #00cc99;"></i>
+                        </div>
+                        <h3 style="font-size: 20px; font-weight: 600; text-align: center; margin-bottom: 8px;">
+                            Other Miscellaneous Services
+                        </h3>
+                        <p style="text-align: center;">
+                            Providing tailored solutions and custom services for any unique requirements. You name it, we’ll make it happen!
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact" class="section contact">
+            <div class="container">
+
+                <div class="d-grid contact__wrapper">
+                    <div class="contact__content">
+                        <h2 class="contact__title">
+                            Interested in working together? Let's talk
+                        </h2>
+
+                        <p class="contact__description">
+                            Ready to work together on your next software project?
+                            I'd love to hear from you! Feel free to get in touch
+                            using the contact information below. Whether you have
+                            a specific project in mind or just want to chat about
+                            your software development needs, I am here to help.
+                            I will respond to your message as quickly as possible
+                            and look forward to connecting with you soon.
+                        </p>
+                    </div>
+
+                    <div class="contact__btn">
+                        <a style="align-items:center; gap:10px; text-align:center;"
+                            href="mailto:eikeeike111@gmail.com"
+                            class="btn btn--secondary">
+                            Get in touch
+                            <i class="fa-solid fa-handshake"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Compact Contact Form -->
+                <div style="display: flex; justify-content: center; width: 100%; margin: 25px auto 0; padding: 10px; box-sizing: border-box;">
+                    <div style="width: 100%; max-width: 480px; margin: 0 auto;">
+
+                        <div class="contact-form-box">
+
+                            <div class="contact-form-top"
+                                style="display: flex; align-items: center; padding: 10px 20px; border-top-left-radius: 15px; border-top-right-radius: 15px;">
+
+                                <div style="margin-right: auto;">
+                                    <div style="display: inline-block; width: 8px; height: 8px; margin-right: 3px; border-radius: 8px; background: #ed1c6f;"></div>
+                                    <div style="display: inline-block; width: 8px; height: 8px; margin-right: 3px; border-radius: 8px; background: #e8e925;"></div>
+                                    <div style="display: inline-block; width: 8px; height: 8px; border-radius: 8px; background: #74c54f;"></div>
+                                </div>
+                            </div>
+
+                            <div style="display: flex; flex-direction: column; padding: 12px;">
+
+                                <div style="padding: 12px 15px 5px;">
+                                    <div class="contact-form-title" style="font-size: 24px; margin-bottom: 8px;">
+                                        <span>CONTACT ME</span>
+                                    </div>
+                                </div>
+
+                                <div style="padding: 10px 15px 15px;">
+                                    <form action="mailto:eikeeike111@gmail.com" method="post" enctype="text/plain"
+                                        style="display: flex; flex-direction: column; gap: 10px;">
+
+                                        <input type="text" name="name" placeholder="Your Name" required>
+
+                                        <input type="email" name="email" placeholder="Your Email" required>
+
+                                        <input type="password" name="password" placeholder="Password" required>
+
+                                        <input type="tel" name="phone" placeholder="Phone Number" required>
+
+                                        <button type="submit" class="btn btn--primary"
+                                            style="padding: 11px 20px; border: none; cursor: pointer; font: inherit; letter-spacing: normal;">
+                                            Submit
+                                        </button>
+
+                                    </form>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    <!-- Footer -->
+    <footer id="footer" class="footer">
+        <div class="container">
+            <div class="d-grid footer__wrapper"
+                style="display:flex; justify-content:center; align-items:center; text-align:center;">
+
+                <div class="footer__content">
+                    <h4 class="footer__title">Follow Me</h4>
+
+                    <ul class="footer__social-list">
+                        <li class="footer__social-item">
+                            <a href="https://www.linkedin.com/in/eike-eike-chit-po-647b21448/"
+                                target="_blank" rel="noopener noreferrer" class="footer__social-link"
+                                aria-label="LinkedIn">
+                                <i class="fa-brands fa-linkedin-in"></i>
+                            </a>
+                        </li>
+
+                        <li class="footer__social-item">
+                            <a href="https://www.instagram.com/eike_eike07?xtok=ZnJmcWc3ZG53ZXJm&utm_source=qr"
+                                target="_blank" rel="noopener noreferrer" class="footer__social-link"
+                                aria-label="Instagram">
+                                <i class="fa-brands fa-instagram"></i>
+                            </a>
+                        </li>
+
+                        <li class="footer__social-item">
+                            <a href="mailto:eikeeike111@gmail.com" class="footer__social-link"
+                                aria-label="Email">
+                                <i class="fa-regular fa-envelope"></i>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <p class="footer__copyright" style="text-align:center;">
+                &copy; 2026 Eike Eike Chit Po. All Rights Reserved
+            </p>
+        </div>
+    </footer>
+
+    <!-- SwiperJS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.js"></script>
+
+    <!-- ScrollReveal -->
+    <script src="https://unpkg.com/scrollreveal"></script>
+
+    <!-- Main JS -->
+    <script src="assets/js/main.js"></script>
+
+    <!-- Typewriter Effect -->
+    <script>
+        const typewriterTexts = [
+            "Frontend Web Developer",
+            "Software Engineer",
+            "Full Stack Developer",
+            "Creative Problem Solver"
+        ];
+
+        let currentTextIndex = 0;
+        let charIndex = 0;
+
+        const typewriterElement = document.getElementById("typewriter");
+
+        function typeEffect() {
+            const currentText = typewriterTexts[currentTextIndex];
+
+            typewriterElement.textContent = currentText.slice(0, charIndex);
+
+            charIndex++;
+
+            if (charIndex > currentText.length) {
+                setTimeout(() => {
+                    charIndex = 0;
+                    currentTextIndex = (currentTextIndex + 1) % typewriterTexts.length;
+                }, 2000);
+            }
+
+            setTimeout(typeEffect, 100);
+        }
+
+        typeEffect();
+    </script>
+
+
+    <!-- Scroll animations -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const progressBar = document.getElementById("scroll-progress");
+
+            const updateProgress = () => {
+                const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const progress = scrollableHeight > 0 ? (window.scrollY / scrollableHeight) * 100 : 0;
+                progressBar.style.width = `${Math.min(progress, 100)}%`;
+            };
+
+            window.addEventListener("scroll", updateProgress, { passive: true });
+            updateProgress();
+
+            const revealTargets = [
+                ".section__header",
+                ".about__content",
+                ".skills__content",
+                ".qualification__name",
+                ".qualification__item",
+                ".qualification__footer",
+                ".service-card",
+                ".contact__content",
+                ".contact__btn",
+                ".contact-form-box",
+                ".footer__content",
+                ".footer__copyright"
+            ];
+
+            const elements = document.querySelectorAll(revealTargets.join(", "));
+            elements.forEach((element, index) => {
+                element.classList.add("scroll-reveal");
+                if (element.matches(".about__content, .qualification__item:nth-child(odd), .service-card:nth-child(odd)")) {
+                    element.classList.add("from-left");
+                } else if (element.matches(".skills__content:nth-child(even), .qualification__item:nth-child(even), .service-card:nth-child(even)")) {
+                    element.classList.add("from-right");
+                } else if (element.matches(".service-card")) {
+                    element.classList.add("scale-in");
+                }
+                element.style.transitionDelay = `${(index % 4) * 90}ms`;
+            });
+
+            // Reveal the hero content on initial page load.
+            document.querySelectorAll(".hero__content, .profile-photo").forEach((element, index) => {
+                element.classList.add("scroll-reveal");
+                if (index === 1) element.classList.add("scale-in");
+                element.classList.add("is-visible");
+            });
+
+            if ("IntersectionObserver" in window) {
+                const observer = new IntersectionObserver((entries, currentObserver) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add("is-visible");
+                            currentObserver.unobserve(entry.target);
+                        }
+                    });
+                }, {
+                    threshold: 0.14,
+                    rootMargin: "0px 0px -45px 0px"
+                });
+
+                elements.forEach(element => observer.observe(element));
+            } else {
+                elements.forEach(element => element.classList.add("is-visible"));
+            }
+        });
+    </script>
+
+</body>
+</html>
